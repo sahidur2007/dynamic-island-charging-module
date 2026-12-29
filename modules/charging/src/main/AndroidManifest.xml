@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Zero extra permissions needed: battery stats & current are local system properties. -->
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Module">
+
+        <service
+            android:name=".ChargingModule"
+            android:exported="true"
+            android:label="@string/module_label">
+            <intent-filter>
+                <action android:name="com.ajit.dynamicisland.action.MODULE" />
+            </intent-filter>
+            <meta-data
+                android:name="com.ajit.dynamicisland.module.DESCRIPTION"
+                android:value="@string/module_description" />
+            <meta-data
+                android:name="com.ajit.dynamicisland.module.SETTINGS_ACTIVITY"
+                android:value=".MainActivity" />
+            <meta-data
+                android:name="com.ajit.dynamicisland.module.DEVELOPER"
+                android:value="@string/developer" />
+        </service>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name" />
+
+        <!-- App-drawer entry alias so the island can hide/show the icon (IslandContract.LAUNCHER_ALIAS). -->
+        <activity-alias
+            android:name=".Launcher"
+            android:targetActivity=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <receiver
+            android:name=".StateReceiver"
+            android:exported="true"
+            android:permission="com.ajit.dynamicisland.permission.HOST">
+            <intent-filter>
+                <action android:name="com.ajit.dynamicisland.action.MODULE_STATE" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
