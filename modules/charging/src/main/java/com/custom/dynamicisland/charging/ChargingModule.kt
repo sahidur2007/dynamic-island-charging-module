@@ -141,7 +141,7 @@ class ChargingModule : IslandModuleService() {
         val useF = Prefs.useFahrenheit(this)
         cardVersion++
         val builder = IslandCard.Builder(this, if (temporary) CARD_PREVIEW_ID else CARD_CHARGING_ID)
-            .style(IslandContract.STYLE_PROGRESS)
+            .style(IslandContract.STYLE_LIVE)
             .title(BatteryMath.titleFor(snap))
             .text(BatteryMath.bodyFor(snap, useF))
             .compact(BatteryMath.formatCompact(snap, style, useF))
@@ -184,7 +184,7 @@ class ChargingModule : IslandModuleService() {
 
         if (peek) cardVersion++
         val builder = IslandCard.Builder(this, CARD_CHARGING_ID)
-            .style(IslandContract.STYLE_PROGRESS)
+            .style(IslandContract.STYLE_LIVE)
             .title(title)
             .text(body)
             .compact(compact)
